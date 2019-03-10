@@ -1,6 +1,3 @@
-Welcome to the openshift wiki!
-
-
 ## Configure DNS Resolution with DNSMASQ
 
 Steps to be carried out on master and node1
