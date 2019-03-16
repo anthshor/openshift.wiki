@@ -97,7 +97,7 @@ yum -y install atomic-openshift-utils
 On master
 ```
 vi /etc/yum.conf
-exclude= docker*1.20* docker*1.19* docker*1.18* docker*1.17* docker*1.16* docker*1.15* docker*1.14* docker*1.13*
+exclude= docker*1.20* docker*1.19* docker*1.18* docker*1.17* docker*1.16* docker*1.15* docker*1.14*
 :x
 atomic-openshift-installer installer
 ```
