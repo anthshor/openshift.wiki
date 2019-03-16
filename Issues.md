@@ -12,6 +12,5 @@ The Error
 ```
 
 What caused this?
-- missing package(s)?
-
-What are the missing packages?
+- error running the ansible repoquery module?
+- missing packages?
