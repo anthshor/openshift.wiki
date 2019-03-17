@@ -17,3 +17,7 @@ What caused this?
 
 
 https://github.com/openshift/openshift-ansible/issues/6560
+
+Reference:
+https://github.com/openshift/openshift-ansible
+mentions problems with ansible 2.7
