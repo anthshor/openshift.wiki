@@ -14,3 +14,6 @@ The Error
 What caused this?
 - error running the ansible repoquery module?
 - missing packages?
+
+
+https://github.com/openshift/openshift-ansible/issues/6560
