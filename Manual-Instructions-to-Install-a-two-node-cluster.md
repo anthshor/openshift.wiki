@@ -84,6 +84,14 @@ systemctl start docker
 ## Installing OpenShift with atomic-openshift-installer
 
 On master and node1
+- Downgrade ansible
+```
+yum remove ansible
+yum install python-pip python-devel python
+/usr/bin/pip install pip --upgrade
+pip install ansible==2.6.5
+```
+- install openshift
 ```
 yum -y install bridge-utils bind-utils git iptables-services net-tools wget
 yum -y install centos-release-openshift-origin39 centos-release-paas-common
@@ -92,11 +100,6 @@ rpm -ivh python2-click-6.7-7.el7.noarch.rpm
 yum -y install epel-release
 yum --enablerepo=epel install ansible -y
 yum -y install atomic-openshift-utils
-
-yum remove ansible
-yum install python-pip python-devel python
-/usr/bin/pip install pip --upgrade
-pip install ansible==2.6.5
 ```
 
 On master
