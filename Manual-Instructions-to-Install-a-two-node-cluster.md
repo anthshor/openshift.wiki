@@ -92,6 +92,10 @@ rpm -ivh python2-click-6.7-7.el7.noarch.rpm
 yum -y install epel-release
 yum --enablerepo=epel install ansible -y
 yum -y install atomic-openshift-utils
+
+yum install python-pip python-devel python
+/usr/bin/pip install pip --upgrade
+pip install ansible==2.6.5
 ```
 
 On master
