@@ -93,6 +93,7 @@ yum -y install epel-release
 yum --enablerepo=epel install ansible -y
 yum -y install atomic-openshift-utils
 
+yum remove ansible
 yum install python-pip python-devel python
 /usr/bin/pip install pip --upgrade
 pip install ansible==2.6.5
