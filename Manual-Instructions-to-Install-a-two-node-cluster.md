@@ -159,7 +159,8 @@ systemctl start NetworkManager
 ansible-playbook /usr/share/ansible/openshift-ansible/playbooks/deploy_cluster.yml
 
 ```
-
+Misfit
+- Restart of NetworkManager breaks DNSMASQ.
 
 Check
 ```
