@@ -162,6 +162,10 @@ ansible-playbook /usr/share/ansible/openshift-ansible/playbooks/deploy_cluster.y
 Misfit
 - Restart of NetworkManager breaks DNSMASQ.
 
+https://docs.openshift.com/container-platform/3.11/install_config/install/prerequisites.html#install-config-install-prerequisites
+
+- Remove dnsmasq and let installer add it
+
 Check
 ```
 systemctl status | grep openshift
