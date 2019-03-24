@@ -93,7 +93,7 @@ pip install ansible==2.6.5
 ```
 - Install remaining pre-requisites
 ```
-yum -y install bridge-utils bind-utils git iptables-services net-tools wget
+yum -y install bridge-utils bind-utils git iptables-services net-tools wget pyOpenSSL
 yum -y install centos-release-openshift-origin39 centos-release-paas-common
 wget http://download-ib01.fedoraproject.org/pub/epel/7/x86_64/Packages/p/python2-click-6.7-7.el7.noarch.rpm
 rpm -ivh python2-click-6.7-7.el7.noarch.rpm 
