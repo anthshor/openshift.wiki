@@ -42,6 +42,7 @@ On master
 ssh root@192.168.11.185
 ssh-keygen -f /root/.ssh/id_rsa -t rsa -N ''
 ll .ssh/
+ssh-copy-id master.zoomer
 ssh-copy-id root@node1
 ssh root@node1
 exit
@@ -99,6 +100,7 @@ wget http://download-ib01.fedoraproject.org/pub/epel/7/x86_64/Packages/p/python2
 rpm -ivh python2-click-6.7-7.el7.noarch.rpm 
 yum -y install epel-release
 yum -y install atomic-openshift-utils
+
 ```
 
 On master
@@ -106,9 +108,59 @@ On master
 vi /etc/yum.conf
 exclude= docker*1.20* docker*1.19* docker*1.18* docker*1.17* docker*1.16* docker*1.15* docker*1.14*
 :x
-atomic-openshift-installer install
+yum -y install openshift-ansible 
+vi /etc/ansible/hosts
+[OSEv3:children]
+masters
+nodes
+etcd
+
+[OSEv3:vars]
+# admin user created in previous section
+ansible_ssh_user=root
+ansible_become=true
+openshift_deployment_type=origin
+
+# use HTPasswd for authentication
+openshift_master_identity_providers=[{'name': 'htpasswd_auth', 'login': 'true', 'challenge': 'true', 'kind': 'HTPasswdPasswordIdentityProvider'}]
+
+# define default sub-domain for Master node
+openshift_master_default_subdomain=ocp.master.zoomer
+
+# allow unencrypted connection within cluster
+openshift_docker_insecure_registries=172.30.0.0/16
+
+[masters]
+master.zoomer openshift_schedulable=true containerized=false
+
+[etcd]
+master.zoomer
+
+[nodes]
+master.zoomer openshift_node_group_name='node-config-master-infra'
+node1.zoomer openshift_node_group_name='node-config-compute'
+:x
+
+ansible-playbook /usr/share/ansible/openshift-ansible/playbooks/prerequisites.yml
+
+PLAY RECAP *******************************************************************************************************************************************
+localhost                  : ok=11   changed=0    unreachable=0    failed=0   
+master.zoomer              : ok=83   changed=19   unreachable=0    failed=0   
+node1.zoomer               : ok=57   changed=15   unreachable=0    failed=0   
+
+
+INSTALLER STATUS *************************************************************************************************************************************
+Initialization  : Complete (0:02:55)
+
+systemctl enable NetworkManager
+systemctl start NetworkManager
+
+ansible-playbook /usr/share/ansible/openshift-ansible/playbooks/deploy_cluster.yml
+
 ```
-- Answer questions
+
+
+
 
 Check
 ```
