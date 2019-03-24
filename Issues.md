@@ -31,6 +31,8 @@ Install ansible-2.6.5 and try again
 Tried with 3.11 Same error. Must be a step I'm missing?
 
 
-Installation process changed. Using old method. Restart NetworkManager during install breaks DNSMASQ. Unable to download packages
+Installation process changed for 3.9 
+
+Now able to run installer but fails after restarting NetworkManager as it breaks DNSMASQ. Unable to download packages
 
 Is DNSMASQ required as part of the pre-install?
