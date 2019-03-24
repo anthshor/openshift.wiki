@@ -120,6 +120,7 @@ etcd
 ansible_ssh_user=root
 ansible_become=true
 openshift_deployment_type=origin
+openshift_disable_check=memory_availability
 
 # use HTPasswd for authentication
 openshift_master_identity_providers=[{'name': 'htpasswd_auth', 'login': 'true', 'challenge': 'true', 'kind': 'HTPasswdPasswordIdentityProvider'}]
@@ -158,8 +159,6 @@ systemctl start NetworkManager
 ansible-playbook /usr/share/ansible/openshift-ansible/playbooks/deploy_cluster.yml
 
 ```
-
-
 
 
 Check
