@@ -188,6 +188,25 @@ Failure summary:
 ```
 Requirements
 - removed dnsmasq config from /etc/resolv.conf and re-ran deploy-cluster.yml to get install to work
+- reran failed compenent as below
+
+```
+ansible-playbook /usr/share/ansible/openshift-ansible/playbooks/openshift-master/config.yml
+.
+.
+TASK [Set Master install 'Complete'] *****************************************************************************************************************
+ok: [master.zoomer]
+
+PLAY RECAP *******************************************************************************************************************************************
+localhost                  : ok=11   changed=0    unreachable=0    failed=0   
+master.zoomer              : ok=301  changed=90   unreachable=0    failed=0   
+node1.zoomer               : ok=16   changed=1    unreachable=0    failed=0   
+
+
+INSTALLER STATUS *************************************************************************************************************************************
+Initialization  : Complete (0:00:33)
+Master Install  : Complete (0:05:33)
+```
 
 Misfit
 - Need more RAM
