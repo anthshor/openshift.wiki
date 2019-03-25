@@ -158,13 +158,39 @@ systemctl start NetworkManager
 
 ansible-playbook /usr/share/ansible/openshift-ansible/playbooks/deploy_cluster.yml
 
+NO MORE HOSTS LEFT ***********************************************************************************************************************************
+	to retry, use: --limit @/usr/share/ansible/openshift-ansible/playbooks/deploy_cluster.retry
+
+PLAY RECAP *******************************************************************************************************************************************
+localhost                  : ok=11   changed=0    unreachable=0    failed=0   
+master.zoomer              : ok=311  changed=137  unreachable=0    failed=1   
+node1.zoomer               : ok=107  changed=50   unreachable=0    failed=0   
+
+
+INSTALLER STATUS *************************************************************************************************************************************
+Initialization              : Complete (0:01:38)
+Health Check                : Complete (0:01:36)
+Node Bootstrap Preparation  : Complete (0:11:08)
+etcd Install                : Complete (0:03:03)
+Master Install              : In Progress (0:39:53)
+	This phase can be restarted by running: playbooks/openshift-master/config.yml
+
+
+Failure summary:
+
+
+  1. Hosts:    master.zoomer
+     Play:     Configure masters
+     Task:     Wait for all control plane pods to become ready
+     Message:  All items completed
+
+
 ```
+Requirements
+- removed dnsmasq config from /etc/resolv.conf and re-ran deploy-cluster.yml to get install to work
+
 Misfit
-- Restart of NetworkManager breaks DNSMASQ.
-
-https://docs.openshift.com/container-platform/3.11/install_config/install/prerequisites.html#install-config-install-prerequisites
-
-- Remove dnsmasq and let installer add it
+- Need more RAM
 
 Check
 ```
